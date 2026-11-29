@@ -4,3 +4,4 @@ can-change-guardian-variable,v1,UNK
 can-change-owner,v1,P!
 can-change-owner-variable,v1,P!
 recov-can-cancel-variable,v1,P!
+removal-can-cancel-variable,v1,ERR
