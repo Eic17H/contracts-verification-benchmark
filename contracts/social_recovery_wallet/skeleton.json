@@ -21,7 +21,8 @@
         "removal-can-cancel-variable": "Variation of **recov-can-cancel-variable**.",
         "removal-can-happen": "Variation of **recov-can-happen**.",
         "removal-can-happen-variable": "Variation of **recov-can-happen-variable**.",
-        "removal-requires-owner": "Guardian behavior changes if owner behavior.",
-        "removal-requires-owner-variable": "Guardian list changes if owner variable."
+        "removal-requires-owner": "Guardian behavior changes if sender has owner behavior.",
+        "removal-requires-owner-variable": "Guardian list changes if sender is owner variable.",
+        "only-one-owner": "Only one address can behave as the owner at one time."
     }
 }

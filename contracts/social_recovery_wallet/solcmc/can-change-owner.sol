@@ -1,13 +1,24 @@
-/// @custom:ghost
-bool wasOwner_;
-bool assigned_;
+// It's possible for the sender allowed by owner-only methods to change
 
 /// @custom:negate
+
+/// @custom:ghost
+address oldOwner;
+bool assertion;
+
+/// @custom:postghost function initiateGuardianRemoval
+assertion = (oldOwner == address(0) || msg.sender == oldOwner);
+oldOwner = msg.sender;
+
+/// @custom:postghost function executeGuardianRemoval
+assertion = (oldOwner == address(0) || msg.sender == oldOwner);
+oldOwner = msg.sender;
+
+/// @custom:postghost function cancelGuardianRemoval
+assertion = (oldOwner == address(0) || msg.sender == oldOwner);
+oldOwner = msg.sender;
+
 /// @custom:invariant
-function invariant(address a) public {
-    if(assigned_) assert(wasOwner_ == (a == owner));
-    else {
-        wasOwner_ = (a == owner);
-        assigned_ = true;
-    }
+function invariant() public view {
+    assert(assertion);
 }

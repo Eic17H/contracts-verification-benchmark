@@ -32,6 +32,7 @@ guardian state.
 - **can-change-guardian-variable**: If an address `a` was in the guardian list, it might not be in the guardian list now.
 - **can-change-owner**: If an address `a` has behaved as an owner, it might not behave as an owner now.
 - **can-change-owner-variable**: The value of the variable `owner` can change.
+- **only-one-owner**: Only one address can behave as the owner at one time.
 - **recov-can-cancel**: If a call to `cancelRecovery()` is followed by `executeRecovery()` with no in-between calls, if an address `a` behaved as the owner before `executeRecovery()` then it must behave as the owner immediately afterwards.
 - **recov-can-cancel-variable**: If a call to `cancelRecovery()` is followed by `executeRecovery()` with no in-between calls, the content of the variable `owner` before `executeRecovery()`must be the same as its content immediately afterwards.
 - **recov-can-happen**: If `supportRecovery()` was called successfully at least the number of times specified by the `threshold` parameter of the constructor and `cancelRecovery()` wasn't called, then the address that behaves as the owner must be different before and after the call to `executeRecovery()`.
@@ -46,8 +47,8 @@ guardian state.
 - **removal-can-cancel-variable**: Variation of **recov-can-cancel-variable**.
 - **removal-can-happen**: Variation of **recov-can-happen**.
 - **removal-can-happen-variable**: Variation of **recov-can-happen-variable**.
-- **removal-requires-owner**: Guardian behavior changes if owner behavior.
-- **removal-requires-owner-variable**: Guardian list changes if owner variable.
+- **removal-requires-owner**: Guardian behavior changes if sender has owner behavior.
+- **removal-requires-owner-variable**: Guardian list changes if sender is owner variable.
 
 ## Versions
 - **v1**: conformant to specification.
@@ -60,12 +61,11 @@ guardian state.
 - [Certora](certora.csv)
 
 ## Experiments
+
 ### SolCMC
+
 #### Z3
+
 #### Eldarica
-|        | can-change-guardian     | can-change-owner        | recov-can-cancel        | recov-can-happen        | recov-requires-guardian | recov-succeeds          | recov-threshold         | removal-can-cancel      | removal-can-happen      | removal-requires-owner  |
-|--------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|-------------------------|
-| **v1** | UNK                     | UNK                     | ND                      | ND                      | ND                      | ND                      | ND                      | ND                      | ND                      | ND                      |
- 
 
 ### Certora
