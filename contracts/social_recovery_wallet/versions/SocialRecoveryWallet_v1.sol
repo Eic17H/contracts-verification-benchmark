@@ -52,14 +52,14 @@ contract SocialRecoveryWallet is ReentrancyGuard {
         owner = msg.sender;
     }
 
-    function executeExternalTx(address recipient, bytes memory data) public payable nonReentrant {
+    function executeExternalTx(address recipient, bytes memory data) external payable nonReentrant {
         (bool success,) = recipient.call{value: msg.value}(data);
         require(success);
     }
 
     // Recovery =============================================================================================================================================================================
 
-    function initiateRecovery(address newOwner) public nonReentrant requireGuardian(true, msg.sender) requireRecovery(false) requireGuardian(false, newOwner) requireOwner(false, newOwner) {
+    function initiateRecovery(address newOwner) external nonReentrant requireGuardian(true, msg.sender) requireRecovery(false) requireGuardian(false, newOwner) requireOwner(false, newOwner) {
         // Reset supporting guardians
         round += 1;
         // Automatically support the recovery
@@ -70,7 +70,7 @@ contract SocialRecoveryWallet is ReentrancyGuard {
         inRecovery = true;
     }
 
-    function supportRecovery(address newOwner) public nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
+    function supportRecovery(address newOwner) external nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
         // Support must match proposal
         require(newOwner == proposedOwner[round]);
         // Cannot support twice
@@ -80,7 +80,7 @@ contract SocialRecoveryWallet is ReentrancyGuard {
         supportingGuardians[msg.sender] = round;
     }
 
-    function executeRecovery() public nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
+    function executeRecovery() external nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
         // Recovery must be supported
         require(supportingGuardianCount[round] >= guardianThreshold);
         // Execute recovery
@@ -89,20 +89,20 @@ contract SocialRecoveryWallet is ReentrancyGuard {
         inRecovery = false;
     }
 
-    function cancelRecovery() public nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
+    function cancelRecovery() external nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
         // Reset recovery
         inRecovery = false;
     }
 
     // Guardian removal =============================================================================================================================
 
-    function initiateGuardianRemoval(bytes32 hash) public nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+    function initiateGuardianRemoval(bytes32 hash) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
         require(!guardianProposedRemoval[hash]);
         guardianRemovalTimestamp[hash] = block.timestamp + 3 days;
         guardianProposedRemoval[hash] = true;
     }
 
-    function executeGuardianRemoval(bytes32 hash, bytes32 hash2) public nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+    function executeGuardianRemoval(bytes32 hash, bytes32 hash2) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
         require(guardianProposedRemoval[hash]);
         require(guardianRemovalTimestamp[hash] <= block.timestamp);
         removeGuardian(hash);
@@ -110,7 +110,7 @@ contract SocialRecoveryWallet is ReentrancyGuard {
         guardianProposedRemoval[hash] = false;
     }
 
-    function cancelGuardianRemoval(bytes32 hash) public nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+    function cancelGuardianRemoval(bytes32 hash) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
         require(guardianProposedRemoval[hash]);
         guardianProposedRemoval[hash] = false;
     }
