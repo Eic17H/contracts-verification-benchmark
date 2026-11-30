@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version `cancelRecovery` doesn't cancel the recovery.
+/// @custom:version all external methods always revert.
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 
@@ -32,10 +32,10 @@ contract SocialRecoveryWallet is ReentrancyGuard {
     function removeGuardian (bytes32 addr) internal                        { guardianHashList[addr] = false; }
 
     // Modifiers
-    modifier requireRecovery     (bool state)               { require(inRecovery       == state); _; }
-    modifier requireOwner        (bool state, address addr) { require((addr == owner)  == state); _; }
-    modifier requireGuardian     (bool state, address addr) { require(isGuardian(addr) == state); _; }
-    modifier requireGuardianHash (bool state, bytes32 addr) { require(isGuardian(addr) == state); _; }
+    modifier requireRecovery     (bool state)               { require(false); require(inRecovery       == state); _; }
+    modifier requireOwner        (bool state, address addr) { require(false); require((addr == owner)  == state); _; }
+    modifier requireGuardian     (bool state, address addr) { require(false); require(isGuardian(addr) == state); _; }
+    modifier requireGuardianHash (bool state, bytes32 addr) { require(false); require(isGuardian(addr) == state); _; }
 
     // Basic functions ===========================================================================
 
@@ -91,7 +91,7 @@ contract SocialRecoveryWallet is ReentrancyGuard {
 
     function cancelRecovery() external nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
         // Reset recovery
-        // inRecovery = false;
+        inRecovery = false;
     }
 
     // Guardian removal =============================================================================================================================
