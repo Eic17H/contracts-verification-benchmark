@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version guardian removal methods are removed.
+/// @custom:version the initial owner is a guardian at construction.
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 
@@ -46,6 +46,10 @@ contract SocialRecoveryWallet is ReentrancyGuard {
                 guardianHashList[guardians[i]] = true;
                 guardianCount += 1;
             }
+        }
+        if(!guardianHashList[hashing(msg.sender)]) {
+            guardianHashList[hashing(msg.sender)] = true;
+            guardianCount += 1;
         }
         require(threshold <= guardianCount);
         guardianThreshold = threshold;
@@ -92,5 +96,26 @@ contract SocialRecoveryWallet is ReentrancyGuard {
     function cancelRecovery() external nonReentrant requireGuardian(true, msg.sender) requireRecovery(true) {
         // Reset recovery
         inRecovery = false;
+    }
+
+    // Guardian removal =============================================================================================================================
+
+    function initiateGuardianRemoval(bytes32 hash) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+        require(!guardianProposedRemoval[hash]);
+        guardianRemovalTimestamp[hash] = block.timestamp + 3 days;
+        guardianProposedRemoval[hash] = true;
+    }
+
+    function executeGuardianRemoval(bytes32 hash, bytes32 hash2) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+        require(guardianProposedRemoval[hash]);
+        require(guardianRemovalTimestamp[hash] <= block.timestamp);
+        removeGuardian(hash);
+        addGuardian(hash2);
+        guardianProposedRemoval[hash] = false;
+    }
+
+    function cancelGuardianRemoval(bytes32 hash) external nonReentrant requireOwner(true, msg.sender) requireGuardianHash(true, hash) {
+        require(guardianProposedRemoval[hash]);
+        guardianProposedRemoval[hash] = false;
     }
 }
