@@ -53,8 +53,6 @@ contract SocialRecoveryWallet is ReentrancyGuard {
     }
 
     function executeExternalTx(address recipient, bytes memory data) external payable nonReentrant requireOwner(true, msg.sender) {
-        (bool success,) = recipient.call{value: msg.value}(data);
-        require(success);
     }
 
     // Recovery =============================================================================================================================================================================
