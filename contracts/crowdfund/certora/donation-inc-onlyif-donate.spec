@@ -1,7 +1,5 @@
-
-/// donation-inc-onlyif-donate:
-/// if `donation[A]` is increased after a transaction (of the Crowdfund contract),
-/// then that transaction must be a `donate` where A is the sender.
+// if `donation[A]` is increased after a transaction (of the Crowdfund contract),
+// then that transaction must be a `donate` where A is the sender.
 
 // Fails to model reentrant calls, yielding false positives
 

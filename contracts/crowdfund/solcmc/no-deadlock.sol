@@ -11,7 +11,7 @@ hasDonated[msg.sender] = true;
 hasDonated[msg.sender] = false;
 
 /// @custom:invariant
-function invariant() public {
+function invariant(/*/ address payable user_ /* v6 */) public {
     
     require(msg.sender.balance > 0);
     

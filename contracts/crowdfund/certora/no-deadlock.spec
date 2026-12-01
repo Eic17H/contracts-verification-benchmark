@@ -1,7 +1,5 @@
-
-/// no-deadlock:
-/// at least one of the main functions (donate, withdraw, reclaim) must not revert
-/// if the contract has a balance and the caller has made a donation.
+// at least one of the main functions (donate, withdraw, reclaim) must not revert
+// if the contract has a balance and the caller has made a donation.
 
 rule no_deadlock {
 

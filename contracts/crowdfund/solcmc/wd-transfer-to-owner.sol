@@ -2,10 +2,10 @@
 // after a non-reverting `withdraw`, the ETH balance of owner is increased by an amount
 // equal to the balance (of Crowdfund) before `withdraw` was called.
 
-function invariant() public {
+function invariant(/*/ address payable user_ /* v6 */) public {
     uint contractOldBalance = address(this).balance;
     uint ownerOldBalance = owner.balance;
-    withdraw();
+    withdraw(/*/ user_ /* v6 */);
     uint ownerNewBalance = owner.balance;
     assert(ownerNewBalance - ownerOldBalance == contractOldBalance);
 }

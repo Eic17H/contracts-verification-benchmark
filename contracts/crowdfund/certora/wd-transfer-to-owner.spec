@@ -1,7 +1,5 @@
-
-/// wd-transfer-to-owner:
-/// after a non-reverting `withdraw`, the ETH balance of owner is increased by an amount
-/// equal to the balance (of Crowdfund) before `withdraw` was called.
+// after a non-reverting `withdraw`, the ETH balance of owner is increased by an amount
+// equal to the balance (of Crowdfund) before `withdraw` was called.
 
 // Will fail because of reentrancy, and not because the owner can redirect the funds to a different address as soon as they're received.
 // A non-reentrant contract will incorrectly pass the test.

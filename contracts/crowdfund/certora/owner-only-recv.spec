@@ -1,6 +1,4 @@
-
-/// owner-only-recv:
-/// only the owner can receive ETH from the contract.
+// only the owner can receive ETH from the contract.
 
 // Will yield a false negative if the call exists but will always be reverted.
 

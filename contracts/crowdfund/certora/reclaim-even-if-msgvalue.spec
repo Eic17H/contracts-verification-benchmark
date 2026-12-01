@@ -1,7 +1,5 @@
-
-/// reclaim-even-if-msgvalue:
-/// for a call to `reclaim` by `msg.sender` A, the call executes
-/// as expected even if `msg.value` is non-zero.
+// for a call to `reclaim` by `msg.sender` A, the call executes
+// as expected even if `msg.value` is non-zero.
 
 /// @custom:negate
 // This test will pass if the contract always accepts calls to `reclaim` with `msg.value>0`
