@@ -1,20 +1,40 @@
 // if `donation[A]` is increased after a transaction (of the Crowdfund contract),
 // then that transaction must be a `donate` where A is the sender.
 
-function invariant(uint f, address user) public payable {
-    
-    uint donation_prev = donation[user];
+/// @custom:ghost
+address addr_;
+bool addrAssigned_;
+bool inc;
 
-    if(f==1)
-        donate();
-    else if(f==2)
-        withdraw();
-    else if(f==3)
-        reclaim();
-    else
-        require(false);
+/// @custom:preghost function donate
+bool addrWasAssigned = addrAssigned_;
+address a = addr_;
+uint donbefore = donation[a];
 
-    uint donation_next = donation[user];
+/// @custom:postghost function donate
+inc = ((donation[a] > donbefore) && (a != msg.sender) && (addrWasAssigned));
 
-    assert ( donation_next <= donation_prev || f==1 && user == msg.sender);
+/// @custom:preghost function withdraw
+bool addrWasAssigned = addrAssigned_;
+address a = addr_;
+uint donbefore = donation[a];
+
+/// @custom:postghost function withdraw
+inc = (donation[a] > donbefore && addrWasAssigned);
+
+/// @custom:preghost function reclaim
+bool addrWasAssigned = addrAssigned_;
+address a = addr_;
+uint donbefore = donation[a];
+
+/// @custom:postghost function reclaim
+inc = (donation[a] > donbefore && addrWasAssigned);
+
+/// @custom:invariant
+function invariant(address a) public {
+    addr_ = a;
+    if(!addrAssigned_) inc=false;
+    addrAssigned_ = true;
+    assert(!inc);
+    inc = false;
 }
