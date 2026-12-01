@@ -60,7 +60,7 @@ candep,v2,P!
 candep,v3,N
 candep,v4,N
 candep,v5,P!
-candep,v6,P!
+candep,v6,N
 candep,v7,P!
 candep,v8,N
 candep,v9,P!
@@ -96,7 +96,7 @@ cb-lte2,v11,N
 cb-lte2,v12,N
 cb-lte2,v13,P!
 cb-lte2,v2,N
-cb-lte2,v3,N
+cb-lte2,v3,P!
 cb-lte2,v4,P!
 cb-lte2,v5,N
 cb-lte2,v6,P!

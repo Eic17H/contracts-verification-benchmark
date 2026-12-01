@@ -1,7 +1,9 @@
 // before the deadline, if B has at least 1 token and he has not joined the bet yet, 
 // then he can deposit 1 token in the contract
 
-rule candep {
+/// @custom:run certoraRun versions/ZeroTokenBet_v1.sol:ZeroTokenBet --verify ZeroTokenBet:certora/candep.spec
+
+rule candep_1 {
 
     env e;
     mathint old_balance_b = currentContract.balance_b;
@@ -22,3 +24,10 @@ rule candep {
 
 }
 
+// Would otherwise yield false positive if `deposit` always reverts
+// Because (false => *) is true
+rule candep_2 {
+    env e;
+    deposit@withrevert(e);
+    satisfy !lastReverted;
+}

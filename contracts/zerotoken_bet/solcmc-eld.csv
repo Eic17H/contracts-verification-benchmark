@@ -55,7 +55,7 @@ candep,v1,P!
 candep,v10,N!
 candep,v11,P!
 candep,v12,P!
-candep,v13,ERR
+candep,v13,P!
 candep,v2,P!
 candep,v3,N!
 candep,v4,N!
@@ -68,7 +68,7 @@ cannotdep,v1,P!
 cannotdep,v10,N!
 cannotdep,v11,P!
 cannotdep,v12,P!
-cannotdep,v13,ERR
+cannotdep,v13,P!
 cannotdep,v2,N!
 cannotdep,v3,P!
 cannotdep,v4,P!

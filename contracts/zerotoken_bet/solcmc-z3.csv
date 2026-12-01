@@ -18,7 +18,7 @@ ab-lte2,v11,P!
 ab-lte2,v12,P!
 ab-lte2,v13,P!
 ab-lte2,v2,N!
-ab-lte2,v3,UNK
+ab-lte2,v3,P!
 ab-lte2,v4,P!
 ab-lte2,v5,P!
 ab-lte2,v6,P!
@@ -55,7 +55,7 @@ candep,v1,P!
 candep,v10,N!
 candep,v11,P!
 candep,v12,P!
-candep,v13,ERR
+candep,v13,P!
 candep,v2,P!
 candep,v3,N!
 candep,v4,N!
@@ -68,7 +68,7 @@ cannotdep,v1,P!
 cannotdep,v10,N!
 cannotdep,v11,P!
 cannotdep,v12,P!
-cannotdep,v13,ERR
+cannotdep,v13,P!
 cannotdep,v2,N!
 cannotdep,v3,P!
 cannotdep,v4,P!
@@ -96,7 +96,7 @@ cb-lte2,v11,P!
 cb-lte2,v12,P!
 cb-lte2,v13,P!
 cb-lte2,v2,N!
-cb-lte2,v3,N!
+cb-lte2,v3,P!
 cb-lte2,v4,P!
 cb-lte2,v5,P!
 cb-lte2,v6,P!
