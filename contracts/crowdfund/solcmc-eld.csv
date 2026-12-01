@@ -1,5 +1,5 @@
 property,version,outcome
-bal-decr-onlyif-wd-reclaim,v1,N!
+bal-decr-onlyif-wd-reclaim,v1,P!
 bal-decr-onlyif-wd-reclaim,v10,P!
 bal-decr-onlyif-wd-reclaim,v11,P!
 bal-decr-onlyif-wd-reclaim,v12,P!
@@ -85,10 +85,10 @@ donation-dec-onlyif-reclaim,v8,N
 donation-dec-onlyif-reclaim,v9,P!
 donation-inc-onlyif-donate,v1,N!
 donation-inc-onlyif-donate,v10,P!
-donation-inc-onlyif-donate,v11,UNK
+donation-inc-onlyif-donate,v11,N!
 donation-inc-onlyif-donate,v12,N!
-donation-inc-onlyif-donate,v13,UNK
-donation-inc-onlyif-donate,v14,N!
+donation-inc-onlyif-donate,v13,N!
+donation-inc-onlyif-donate,v14,N
 donation-inc-onlyif-donate,v15,N!
 donation-inc-onlyif-donate,v16,N!
 donation-inc-onlyif-donate,v17,N!
@@ -153,7 +153,7 @@ no-deadlock,v12,N!
 no-deadlock,v13,N!
 no-deadlock,v14,N!
 no-deadlock,v15,N!
-no-deadlock,v16,N
+no-deadlock,v16,N!
 no-deadlock,v17,N!
 no-deadlock,v18,N!
 no-deadlock,v19,N!
