@@ -206,7 +206,7 @@ def run(contract_path, spec_path):
         return ERROR, log.stdout
 
     # Save result
-    if has_satisfy:
+    if False: # if has_satisfy:
         is_positive = is_verified_once  # existential → disjunctive over instantiations
     else:
         is_positive = no_errors_found(log.stdout) and not is_violated
