@@ -2,20 +2,20 @@
     "name": "Murra",
     "specification": "file:spec.md",
     "properties": {
-        "can-win-0": "The state `Winner.PLAYER0` is reachable.",
-        "can-win-1": "The state `Winner.PLAYER1` is reachable.",
-        "pay-winner-fairly": "The winner corresponding to the state is paid the correct amount.",
-        "pay-loser-fairly": "The loser corresponding to the state is paid the excess bet if their bet is greater than the winner's bet.",
-        "can-play": "If the game hasn't ended, and the player hasn't already played during this round, and the player hasn't timed out, and the hand played is at most 5, `bet` won't revert.",
-        "cannot-play-end": "If the game has ended, `bet` will revert.",
-        "cannot-play-round": "If the sender has already played during this round, `bet` will revert.",
-        "cannot-play-timeout": "If the player has timed out, `bet` will revert.",
-        "cannot-play-five": "If the hand played is more than 5, `bet` will revert.",
-        "win-timeout": "A timeout correctly identifies the winner of the game.",
-        "win-score": "The score correctly identifies the winner of the game",
-        "bet-score": "The correct prediction awards points, if both players didn't play the same hand.",
         "bet-not-score-same-prediction": "If both players played the same prediction, neither scores points.",
         "bet-not-score-wrong-prediction": "If a player's prediction is wrong, they don't score points.",
-        "no-tie": "The players can't both have a score above the target."
+        "bet-score": "The correct prediction awards points, if both players didn't play the same hand.",
+        "can-play": "If the game hasn't ended, and the player hasn't already played during this round, and the player hasn't timed out, and the hand played is at most 5, `bet` won't revert.",
+        "can-win-0": "The state `Winner.PLAYER0` is reachable.",
+        "can-win-1": "The state `Winner.PLAYER1` is reachable.",
+        "cannot-play-end": "If the game has ended, `bet` will revert.",
+        "cannot-play-five": "If the hand played is more than 5, `bet` will revert.",
+        "cannot-play-round": "If the sender has already played during this round, `bet` will revert.",
+        "cannot-play-timeout": "If the player has timed out, `bet` will revert.",
+        "no-tie": "The players can't both have a score above the target.",
+        "pay-loser-fairly": "The loser corresponding to the state is paid the excess bet if their bet is greater than the winner's bet.",
+        "pay-winner-fairly": "The winner corresponding to the state is paid the correct amount.",
+        "win-timeout": "A timeout correctly identifies the winner of the game.",
+        "win-score": "The score correctly identifies the winner of the game"
     }
 }

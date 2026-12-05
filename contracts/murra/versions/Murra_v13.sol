@@ -1,7 +1,7 @@
 //SPDX-License-Identifier: UNLICENSED
 pragma solidity >= 0.8.2;
 
-/// @custom:version the win and lose conditions of a round are inverted.
+/// @custom:version the win condition of a game is inverted.
 
 import "./lib/ReentrancyGuard";
 
