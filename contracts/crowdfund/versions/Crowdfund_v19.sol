@@ -9,6 +9,8 @@ contract Crowdfund {
     address immutable owner;      // receiver of the donated funds
     mapping(address => uint) public donation;
 
+    bool donationsTransferedToOwner;
+
     constructor (address payable owner_, uint end_donate_, uint256 goal_) {
         owner = owner_;
         end_donate = end_donate_;
@@ -25,11 +27,12 @@ contract Crowdfund {
         require (address(this).balance >= goal);
 
         donation[owner] = address(this).balance;
+        donationsTransferedToOwner = true;
     }
     
     function reclaim() public { 
         require (block.number > end_donate);
-        require (address(this).balance < goal);
+        require (address(this).balance < goal || donationsTransferedToOwner);
         require (donation[msg.sender] > 0);
 
         uint amount = donation[msg.sender];
