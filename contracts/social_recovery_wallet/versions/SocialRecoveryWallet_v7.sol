@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version owner status isn't checked.
+/// @custom:version owner status isn't checked (all addresses behave as owners).
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 

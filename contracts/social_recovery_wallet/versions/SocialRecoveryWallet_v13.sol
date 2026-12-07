@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version external calls are to `address(0)`, but the address is stored in a variable.
+/// @custom:version external calls are to an address stored in a constant, which is `address(0)`.
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 

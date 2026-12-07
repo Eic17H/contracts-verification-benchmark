@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version guardian status isn't checked.
+/// @custom:version guardian status isn't checked (all addresses behave as guardians).
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 
