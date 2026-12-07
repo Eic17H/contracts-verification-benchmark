@@ -40,7 +40,7 @@ contract A {
 	}
 }
 
-contract ReclaimReentrancy is Test {
+contract CrowdfundTest is Test {
 	function setUp(){
 	}
 	
