@@ -5,7 +5,7 @@ donate-not-dec-donation,v1,1,
 donate-not-revert,v1,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v1,1,
 donation-dec-onlyif-reclaim,v1,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v1,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v1,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v1,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v1,1,
 msg-value-not-negative,v1,1,
@@ -31,7 +31,7 @@ donate-not-dec-donation,v2,1,
 donate-not-revert,v2,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v2,1,
 donation-dec-onlyif-reclaim,v2,0,"Reentrant call to other methods during `reclaim`."
-donation-inc-onlyif-donate,v2,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v2,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v2,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v2,1,
 msg-value-not-negative,v2,1,
@@ -57,7 +57,7 @@ donate-not-dec-donation,v3,1,
 donate-not-revert,v3,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v3,1,
 donation-dec-onlyif-reclaim,v3,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v3,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v3,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v3,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v3,1,
 msg-value-not-negative,v3,1,
@@ -109,7 +109,7 @@ donate-not-dec-donation,v5,1,
 donate-not-revert,v5,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v5,1,
 donation-dec-onlyif-reclaim,v5,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v5,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v5,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v5,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v5,0,"The owner of the contract can change the goal with the `setGoal` method."
 msg-value-not-negative,v5,1,
@@ -135,7 +135,7 @@ donate-not-dec-donation,v6,1,
 donate-not-revert,v6,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v6,1,
 donation-dec-onlyif-reclaim,v6,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v6,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v6,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v6,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v6,1,
 msg-value-not-negative,v6,1,
@@ -160,8 +160,8 @@ donate-bal-inc,v7,1,
 donate-not-dec-donation,v7,1,
 donate-not-revert,v7,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v7,1,
-donation-dec-onlyif-reclaim,v7,1
-donation-inc-onlyif-donate,v7,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-dec-onlyif-reclaim,v7,1,"Cannot reclaim."
+donation-inc-onlyif-donate,v7,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
 exists-unique-donation-change,v7,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v7,1,
 msg-value-not-negative,v7,1,
@@ -187,7 +187,7 @@ donate-not-dec-donation,v8,1,
 donate-not-revert,v8,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v8,1,
 donation-dec-onlyif-reclaim,v8,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v8,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v8,0,"`donate` allows a reentrant call from `reclaim`."
 exists-unique-donation-change,v8,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v8,1,
 msg-value-not-negative,v8,1,
@@ -265,7 +265,7 @@ donate-not-dec-donation,v11,1,
 donate-not-revert,v11,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v11,1,
 donation-dec-onlyif-reclaim,v11,0,"This property is false because the `donation` map can decrease due to the `clawback` method."
-donation-inc-onlyif-donate,v11,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v11,0,"Reentrant call from `clawback`."
 exists-unique-donation-change,v11,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v11,1,
 msg-value-not-negative,v11,1,
@@ -291,7 +291,7 @@ donate-not-dec-donation,v12,1,
 donate-not-revert,v12,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v12,1,
 donation-dec-onlyif-reclaim,v12,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v12,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v12,0,"No require, a reentrant call from another `reclaim` is possible."
 exists-unique-donation-change,v12,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v12,1,
 msg-value-not-negative,v12,1,
@@ -317,7 +317,7 @@ donate-not-dec-donation,v13,1,
 donate-not-revert,v13,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v13,1,
 donation-dec-onlyif-reclaim,v13,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v13,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v13,0,"Allows for a reentrant call from another method."
 exists-unique-donation-change,v13,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v13,1,
 msg-value-not-negative,v13,1,
@@ -343,7 +343,7 @@ donate-not-dec-donation,v14,1,
 donate-not-revert,v14,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v14,0,"This property is false because the `owner` could be a contract that refuses the payment, resulting in a revert."
 donation-dec-onlyif-reclaim,v14,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v14,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
+donation-inc-onlyif-donate,v14,1,"Allows for a reentrant call from itself."
 exists-unique-donation-change,v14,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v14,1,
 msg-value-not-negative,v14,1,
@@ -369,7 +369,7 @@ donate-not-dec-donation,v15,1,
 donate-not-revert,v15,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v15,1,
 donation-dec-onlyif-reclaim,v15,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v15,0,"Reclaims swap donations with the last donor who reclaimed their donation."
+donation-inc-onlyif-donate,v15,0,"`reclaim` swaps donations with the last donor who reclaimed their donation."
 exists-unique-donation-change,v15,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v15,1,
 msg-value-not-negative,v15,1,
@@ -394,7 +394,7 @@ donate-bal-inc,v16,1,
 donate-not-dec-donation,v16,0,"If the donation is odd, `donate` decreases donation instead of increasing it."
 donate-not-revert,v16,0,"This property should be false, since the increment of the `donation` map could overflow."
 donate-not-revert-overflow,v16,1,
-donation-dec-onlyif-reclaim,v16,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-dec-onlyif-reclaim,v16,0,"`donate` can decrease donations. Additionally, a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
 donation-inc-onlyif-donate,v16,0,"During the execution of `donate` called by `a`, `b` can perform a reentrant call to `donate`, thus, either the balance of `a` increases during `b`'s `donation` or vice versa."
 exists-unique-donation-change,v16,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v16,1,
