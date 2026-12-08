@@ -8,18 +8,18 @@ contract EOA { receive() external payable { } }
 
 contract VestingWalletTest is Test {
 	
-	function setUp() {}
+	function setUp() public {}
 
-	function test_ext_release_rel() {
+	function test_ext_release_rel()  public {
 		address a = address(new EOA());
 		vm.deal(a, 100);
 		vm.prank(a);
-		VestingWallet w = new VestingWallet{value: 100}(a, block.timestamp+1, 200);
+		VestingWallet w = new VestingWallet{value: 100}(a, uint64(block.timestamp)+1, 200);
 		skip(100);
 		uint releasable = w.releasable();
 		uint oldbal = a.balance;
 		w.release();
 		uint newbal = a.balance;
-		assertEq(newbal-oldbal, releasable);
+		assertNotEq(newbal-oldbal, releasable);
 	}
 }

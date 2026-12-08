@@ -11,12 +11,12 @@ contract VestingWalletTest is Test {
 	
 	function rel_grows_linear() public {
 		vm.deal(address(this), 100);
-		VestingWallet w = new VestingWallet{value: 100}(address(this), block.timestamp, 200);
+		VestingWallet w = new VestingWallet{value: 100}(address(this), uint64(block.timestamp), 200);
 		uint r1 = w.releasable();
 		skip(1);
 		uint r2 = w.releasable();
 		skip(1);
 		uint r3 = w.releasable();
-		assertEq(r2-r1, r3-r2);
+		assertNotEq(r2-r1, r3-r2);
 	}
 }

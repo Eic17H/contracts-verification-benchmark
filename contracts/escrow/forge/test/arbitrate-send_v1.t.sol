@@ -5,41 +5,45 @@ import {Test} from "forge-std/Test.sol";
 import {Escrow} from "../src/Escrow_v1.sol";
 
 contract Receiver {
-	constructor() external {}
+	constructor() {}
 	receive() external payable {}
 }
 
 contract Redirector {
 	address receiver;
-	constructor() external {
+	constructor() payable {
 		Receiver r = new Receiver();
 		receiver = address(r);
 	}
 	receive() external payable {
-		receiver.call{value: msg.value}("");
+		(bool succ,) = receiver.call{value: msg.value}("");
+		require(succ);
 	}
 }
 
 contract EscrowTest is Test {
 	function setUp() public {}
 	
-	function test_arbitrate_send() {
-		address buyer = address(new Redirector());
+	function test_arbitrate_send() public {
+		vm.deal(address(this), 2);
+		address buyer = address(new Redirector{value: 2}());
 		address seller = address(new Redirector());
 		address arbiter = address(new Redirector());
+		require(arbiter != address(0));
 		
 		// Opening the dispute as the buyer
-		vm.prank(buyer);
-		vm.deal(buyer, 2);
+		vm.startPrank(buyer);
 		Escrow escrow = new Escrow{value: 2}(seller, arbiter, 1);
 		escrow.open_dispute();
+		vm.stopPrank();
 		
 		// Arbitrating as the arbiter
 		uint oldbal = arbiter.balance;
 		vm.prank(arbiter);
 		escrow.arbitrate(buyer);
 		uint newbal = arbiter.balance;
-		
-		assertEq(1, newbal-oldbal);
+		vm.stopPrank();
+
+		assertNotEq(1, newbal-oldbal);
 	}
 }

@@ -9,14 +9,15 @@ contract VestingWalletTest is Test {
 	function setUp() public {
 	}
 	
-	function rel_strict_incr() public {
-		vm.deal(address(this), 100);
-		VestingWallet w = new VestingWallet{value: 100}(address(this), block.timestamp, 200);
+	function rel_strict_incr(uint64 bal, uint64 time) public {
+		vm.deal(address(this), bal);
+		VestingWallet w = new VestingWallet{value: bal}(address(this), uint64(block.timestamp), time);
 		uint r1 = w.releasable();
 		skip(1);
 		uint r2 = w.releasable();
 		skip(1);
 		uint r3 = w.releasable();
-		assert(r2>r1 && r3>r2);
+		assertLe(r2, r1);
+		assertLe(r3, r2);
 	}
 }

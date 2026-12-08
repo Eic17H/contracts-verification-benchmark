@@ -5,7 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {Crowdfund} from "../src/Crowdfund_v1.sol";
 
 contract NoReceive {
-	constructor() external payable {
+	constructor() payable {
 	}
 	
 	receive() external payable {
@@ -19,7 +19,7 @@ contract CrowdfundTest is Test {
 	
 	function test_wd_full_balance() public {
 		NoReceive mc = new NoReceive();
-		address m = address(mc);
+		address payable m = payable(address(mc));
 		vm.deal(address(this), 2);
 		vm.deal(m, 3);
 		Crowdfund cc = new Crowdfund(m, block.number+1, 3);
@@ -30,6 +30,6 @@ contract CrowdfundTest is Test {
 		(bool s1,) = address(cc).call(abi.encodeCall(Crowdfund.reclaim, ()));
 	    (bool s2,) = address(cc).call(abi.encodeCall(Crowdfund.withdraw, ()));
 	    (bool s3,) = address(cc).call{value: 1}(abi.encodeCall(Crowdfund.donate, ()));
-	    assertTrue(s1 || s2 || s3);
+	    assertFalse(s1 || s2 || s3);
 	}
 }

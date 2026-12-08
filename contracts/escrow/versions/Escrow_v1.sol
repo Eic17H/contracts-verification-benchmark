@@ -36,7 +36,7 @@ contract Escrow {
     function approve_payment() instate(State.AGREE) public {
         require(msg.sender == buyer); 
         state = State.REDEEM;
-        recipient = seller;      
+        recipient = seller;
     }
 
     function refund() instate(State.AGREE) public {
