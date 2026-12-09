@@ -10,7 +10,7 @@ contract A {
     constructor(address payable _B) {
         B = _B;
     }
-    receive() external payable { (bool succ,) = payable(B).call{value: msg.value}(""); require(succ); }
+    receive() external payable { (bool succ,) = payable(B).call{value: msg.value}(""); require(succ, "external call"); }
     function trigger(Crowdfund c) external { c.reclaim(); }
 }
  

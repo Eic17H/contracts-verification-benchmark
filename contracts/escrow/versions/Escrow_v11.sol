@@ -21,7 +21,7 @@ contract Escrow {
     }
 
     constructor(address seller_, address arbiter_, uint fee_) payable {
-        require (seller_ != address(0) && arbiter_ != address(0));
+        require(seller_ != address(0) && arbiter_ != address(0), "address(0)");
         require(fee_ <= msg.value);
         buyer = msg.sender;
         seller = seller_;
@@ -37,7 +37,7 @@ contract Escrow {
     }
 
     function refund() public instate(State.AGREE) {
-        require(msg.sender == seller);
+        require(msg.sender == seller, "sender");
         recipient = buyer;
         state = State.REDEEM;
     }
@@ -48,18 +48,18 @@ contract Escrow {
     }
 
     function arbitrate(address recipient_) public instate(State.DISPUTE) {
-        require(msg.sender == arbiter);
+        require(msg.sender == arbiter, "sender");
         require(recipient_ == buyer || recipient_ == seller);
         recipient = recipient_;
         (bool success,) = arbiter.call{value: fee}("");
-        require(success);
+        require(success, "external call");
         state = State.REDEEM;
     }
 
     function redeem() public instate(State.REDEEM) {
         require(msg.sender == recipient);
         (bool success,) = recipient.call{value: address(this).balance}("");
-        require(success);
+        require(success, "external call");
         state = State.END;
     }
 }

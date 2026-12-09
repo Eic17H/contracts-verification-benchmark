@@ -14,7 +14,7 @@ contract Receiver {
 contract Redirector {
 	address receiver;
 	constructor(address r) { receiver = r; }
-	receive() external payable { (bool succ,) = receiver.call{value: msg.value}(""); require(succ); }
+	receive() external payable { (bool succ,) = receiver.call{value: msg.value}(""); require(succ, "external call"); }
 }
 
 contract CrowdfundTest is Test {

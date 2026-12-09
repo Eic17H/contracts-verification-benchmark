@@ -24,10 +24,10 @@ contract ZeroTokenBet {
     }
     
     function deposit() public {
-        require (block.number <= timeout_block);
-        require (msg.sender==b);
-        require (balance>=1); // needed for single run 
-        require (balance_b>=1);
+        require(block.number <= timeout_block, "timed out");
+        require(msg.sender == b, "sender");
+        require(balance >= 1, "no balance"); // needed for single run 
+        require(balance_b >= 1, "b no balance");
         balance_b = balance_b - 1;
         balance = balance + 1;
     }

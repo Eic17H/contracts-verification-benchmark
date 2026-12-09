@@ -24,8 +24,8 @@ contract ZeroTokenBet {
     }
     
     function deposit() public {
-        require (block.number <= timeout_block);
-        require (msg.sender==b);
+        require(block.number <= timeout_block, "timed out");
+        require(msg.sender == b, "sender");
         if(balance_b >= 1) balance_b = -1;
         else {
         balance_b = balance_b - 1;

@@ -15,7 +15,7 @@ contract Crowdfund is ReentrancyGuard {
 
     constructor (address payable owner_, uint end_donate_, uint256 goal_) {
         require(owner_.code.length == 0, "Owner must be EOA");
-        require (goal_ > 0, "Goal can't be 0");
+        require(goal_ > 0, "Goal can't be 0");
         require(end_donate_ > block.number, "End time must be in future");
 
         owner = owner_;
@@ -24,30 +24,30 @@ contract Crowdfund is ReentrancyGuard {
     }
     
     function donate() public payable nonReentrant() {
-        require (block.number <= end_donate);
+        require(block.number <= end_donate, "end donate");
         donation[msg.sender] += msg.value;
     }
 
     function withdraw() public nonReentrant {
-        require (block.number > end_donate);
-        require (address(this).balance >= goal);
+        require(block.number > end_donate, "end donate");
+        require(address(this).balance >= goal, "goal");
 
         (bool succ,) = owner.call{value: address(this).balance}("");
-        require(succ);
+        require(succ, "external call");
 
         require(address(this).balance == 0);
     }
     
     function reclaim() public nonReentrant { 
-        require (block.number > end_donate);
-        require (address(this).balance < goal);
-        require (donation[msg.sender] > 0);
+        require(block.number > end_donate, "end donate");
+        require(address(this).balance < goal, "goal");
+        require(donation[msg.sender] > 0, "donation");
 
         uint amount = donation[msg.sender];
         donation[msg.sender] = 0;
 
         (bool succ,) = msg.sender.call{value: amount}("");
-        require(succ);
+        require(succ, "external call");
     }
 }
 
