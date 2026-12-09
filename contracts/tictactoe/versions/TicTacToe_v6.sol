@@ -31,14 +31,14 @@ contract TicTacToe is ReentrancyGuard {
 	}
 	
 	receive() external payable {
-		require(false);
+		require(false, "cannot receive");
 	}
 
 	function p(uint8 x, uint8 y) internal pure returns (uint8) {
-		require(x>0);
-		require(x<4);
-		require(y>0);
-		require(y<4);
+		require(x>0, "invalid position");
+		require(x<4, "invalid position");
+		require(y>0, "invalid position");
+		require(y<4, "invalid position");
 		return (x-1)+3*(y-1);
 	}
 	
@@ -65,68 +65,68 @@ contract TicTacToe is ReentrancyGuard {
 	}
 	
 	function joinCircl() external payable nonReentrant {
-		require(state == State.JOIN0 || state == State.JOIN1);
-		require(!circlJoined);
-		require(msg.value > 0);
+		require(state == State.JOIN0 || state == State.JOIN1, "wrong state");
+		require(!circlJoined, "already joined");
+		require(msg.value > 0, "no msg value");
 		circl = msg.sender;
 		circlBet = msg.value;
 		circlJoined = true;
 		if(state == State.JOIN0) {
 			state = State.JOIN1;
 		} else {
-			require(cross != circl);
+			require(cross != circl, "players must be distinct");
 			state = State.PLAYO;
 		}
 	}
 	
 	function joinCross() external payable nonReentrant {
-		require(state == State.JOIN0 || state == State.JOIN1);
-		require(!crossJoined);
-		require(msg.value > 0);
+		require(state == State.JOIN0 || state == State.JOIN1, "wrong state");
+		require(!crossJoined, "already joined");
+		require(msg.value > 0, "no msg value");
 		cross = msg.sender;
 		crossBet = msg.value;
 		crossJoined = true;
 		if(state == State.JOIN0) {
 			state = State.JOIN1;
 		} else {
-			require(cross != circl);
+			require(cross != circl, "players must be distinct");
 			state = State.PLAYO;
 		}
 	}
 	
 	function playCircl(uint8 x, uint8 y) external nonReentrant {
-		require(state == State.PLAYO);
-		require(board[p(x,y)] == 0);
-		require(msg.sender == circl || msg.sender == cross);
+		require(state == State.PLAYO, "wrong state");
+		require(board[p(x,y)] == 0, "cell not empty");
+		require(msg.sender == circl || msg.sender == cross, "sender");
 		board[p(x,y)] = 1;
 		state = State.PLAYX;
 		checkWin();
 	}
 	
 	function playCross(uint8 x, uint8 y) external nonReentrant {
-		require(state == State.PLAYX);
-		require(board[p(x,y)] == 0);
-		require(msg.sender == circl || msg.sender == cross);
+		require(state == State.PLAYX, "wrong state");
+		require(board[p(x,y)] == 0, "cell not empty");
+		require(msg.sender == circl || msg.sender == cross, "sender");
 		board[p(x,y)] = 2;
 		state = State.PLAYO;
 		checkWin();
 	}
 	
 	function endGame() external nonReentrant {
-		require(state == State.WIN || state == State.TIE);
+		require(state == State.WIN || state == State.TIE, "game not ended");
 		if(state == State.TIE) {
 			(bool success1,) = owner.call{value: ownerBet}("");
-			require(success1);
+			require(success1, "external call failed");
 			(bool success2,) = circl.call{value: circlBet}("");
-			require(success2);
+			require(success2, "external call failed");
 			(bool success3,) = cross.call{value: crossBet}("");
-			require(success3);
+			require(success3, "external call failed");
 		} else {
 			(bool success,) = winner.call{value: ownerBet + circlBet + crossBet}("");
-			require(success);
+			require(success, "external call failed");
 		}
 		(bool succ,) = owner.call{value: address(this).balance}("");
-		require(succ);
+		require(succ, "external call failed");
 		state = State.END;
 	}
 }
