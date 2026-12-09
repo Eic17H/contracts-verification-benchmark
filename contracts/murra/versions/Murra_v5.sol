@@ -31,7 +31,7 @@ contract Murra is ReentrancyGuard {
 	}
 	
 	receive() public payable {
-		require(false);
+		require(false, "cannot receive");
 	}
 	
 	// Views ===============================================
@@ -44,7 +44,7 @@ contract Murra is ReentrancyGuard {
 	
 	// Find player ID from address
 	function player(address a) internal view returns(uint) {
-		require(a == player0 || a == player1);
+		require(a == player0 || a == player1, "not a player");
 		if(a == player0) return 0;
 		if(a == player1) return 1;
 	}
@@ -87,7 +87,7 @@ contract Murra is ReentrancyGuard {
 	// At the end of the game
 	function payPlayers() internal {
 		// Someone must have won
-		require(winner != Winner.NONE)
+		require(winner != Winner.NONE, "game not ended")
 		
 		// Find the amount to be paid
 		uint amt = winAmount();
@@ -101,16 +101,16 @@ contract Murra is ReentrancyGuard {
 		
 		// Pay winner
 		(bool succ, ) = winr.call{value: amt}("");
-		require(succ);
+		require(succ, "external call failed");
 		
 		// Pay players excess bet
 		if(betAmount[0] > 0) {
 			(bool succ0, ) = player0.call{value: betAmount[0]}("");
-			require(succ0);
+			require(succ0, "external call failed");
 		}
 		if(betAmount[1] > 1) {
 			(bool succ1, ) = player1.call{value: betAmount[1]}("");
-			require(succ1);
+			require(succ1, "external call failed");
 		}
 	}
 	

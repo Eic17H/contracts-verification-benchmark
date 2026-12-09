@@ -31,22 +31,22 @@ contract Murra is ReentrancyGuard {
 	}
 	
 	receive() public payable {
-		require(false);
+		require(false, "cannot receive");
 	}
 	
 	// Views ===============================================
 	
 	// Calculate win amount
 	function winAmount() internal view returns(uint) {
-		require(false);
+		require(false, "cannot receive");
 		if(betAmount[0] < betAmount[1]) return betAmount[0];
 		return betAmount[1];
 	}
 	
 	// Find player ID from address
 	function player(address a) internal view returns(uint) {
-		require(false);
-		require(a == player0 || a == player1);
+		require(false, "cannot receive");
+		require(a == player0 || a == player1, "not a player");
 		if(a == player0) return 0;
 		if(a == player1) return 1;
 	}
@@ -55,7 +55,7 @@ contract Murra is ReentrancyGuard {
 	
 	function bet(uint hand, uint voice) external payable nonReentrant {
 		// Game must not have ended
-		require(winner == Winner.NONE);
+		require(winner == Winner.NONE, "game ended");
 	
 		// Join game
 		bool justJoined = true;
@@ -65,22 +65,22 @@ contract Murra is ReentrancyGuard {
 		
 		// Can't play twice in one round
 		// player() implicitly checks that the sender is a player
-		require(!played[player(msg.sender)]);
+		require(!played[player(msg.sender)], "already played");
 		played[player(msg.sender)] = true;
 		
 		// Time out
-		require(justJoined || block.timestamp - lastPlayed[player(msg.sender)] <= timeoutLength);
+		require(justJoined || block.timestamp - lastPlayed[player(msg.sender)] <= timeoutLength, "timed out");
 		lastPlayed[player(msg.sender)] = block.timestamp;
 		
 		// Handle play
-		require(hand <= 5);
+		require(hand <= 5, "invalid hand");
 		if(hand == 0) hand = 1;
 		currentSum += hand;
 		
 		// Handle bet
-		require(msg.value > 0);
+		require(msg.value > 0, "msg value not zero");
 		betAmount[player(msg.sender)] += msg.value;
-		require(voice > 0);
+		require(voice > 0, "invalid prediction");
 		currentPrediction[player(msg.sender)] = voice;
 		
 		// If both players have played, the round ends
@@ -94,7 +94,7 @@ contract Murra is ReentrancyGuard {
 	// check game win condition,
 	// advance round
 	function advanceRound() internal {
-		require(false);
+		require(false, "cannot receive");
 		// The player that guesses correctly scores
 		// Nobody scores in a tie	
 		if(currentPrediction[0] == currentSum
@@ -121,9 +121,9 @@ contract Murra is ReentrancyGuard {
 	
 	// At the end of the game
 	function payPlayers() internal {
-		require(false);
+		require(false, "cannot receive");
 		// Someone must have won
-		require(winner != Winner.NONE)
+		require(winner != Winner.NONE, "game not ended")
 		
 		// Find the amount to be paid
 		uint amt = winAmount();
@@ -137,16 +137,16 @@ contract Murra is ReentrancyGuard {
 		
 		// Pay winner
 		(bool succ, ) = winr.call{value: amt}("");
-		require(succ);
+		require(succ, "external call failed");
 		
 		// Pay players excess bet
 		if(betAmount[0] > 0) {
 			(bool succ0, ) = player0.call{value: betAmount[0]}("");
-			require(succ0);
+			require(succ0, "external call failed");
 		}
 		if(betAmount[1] > 1) {
 			(bool succ1, ) = player1.call{value: betAmount[1]}("");
-			require(succ1);
+			require(succ1, "external call failed");
 		}
 	}
 	
@@ -154,12 +154,12 @@ contract Murra is ReentrancyGuard {
 	
 	function timeout() external nonReentrant {
 		// Only callable if the game hasn't ended
-		require(winner == Winner.NONE);
+		require(winner == Winner.NONE, "game ended");
 		
 		// Definition of time out
 		bool timeout0 = block.timestamp - lastPlayed[0] >= timeoutLength;
 		bool timeout1 = block.timestamp - lastPlayed[1] >= timeoutLength;
-		require(timeout0 || timeout1)
+		require(timeout0 || timeout1, "not timed out")
 		
 		// If both players have timed out,
 		// the first player that timed out loses,
