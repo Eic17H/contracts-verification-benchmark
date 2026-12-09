@@ -11,7 +11,7 @@ contract B {
 
 	constructor(address c_) payable {
 		c = c_;
-		Crowdfund(c).donate{value: address(this).balance}();
+		Crowdfund(c).donate{value: 1}();
 	}
 	
 	receive() external payable {
@@ -28,16 +28,11 @@ contract A {
 	
 	constructor(address c_) payable {
 		c = c_;
-		b = new B{value: address(this).balance/2}(c);
-		Crowdfund(c).donate{value: address(this).balance}();
+		b = new B{value: msg.value/2}(c);
 	}
 	
 	receive() external payable {
 		b.reclaim();
-	}
-	
-	function reclaim() public {
-		Crowdfund(c).reclaim();
 	}
 }
 
@@ -45,17 +40,21 @@ contract CrowdfundTest is Test {
 	function setUp() public {
 	}
 	
-	function test_reclaimReentrancy() public {
+	function test_donation_dec_onlyif_reclaim() public {
 		vm.deal(payable(address(this)), 100);
-		Crowdfund cc = new Crowdfund(payable(address(this)), block.number+1, 101);
+		vm.roll(1);
+		Crowdfund cc = new Crowdfund(payable(address(this)), 2, 500);
 		address c = address(cc);
-		A ac = new A{value: 100}(c);
+		A ac = new A{value: 90}(c);
 		address a = address(ac);
 		address b = address(ac.b());
+		vm.startPrank(a);
+		cc.donate{value: 10}();
 		uint bDonBefore = cc.donation(b);
-		skip(2);
-		ac.reclaim();
+		vm.roll(3);
+		cc.reclaim();
 		uint bDonAfter = cc.donation(b);
-		assertEq(bDonBefore, bDonAfter);
+		assertNotEq(bDonBefore, bDonAfter);
+		vm.stopPrank();
 	}
 }

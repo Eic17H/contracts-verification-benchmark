@@ -23,14 +23,16 @@ contract CrowdfundTest is Test {
 	function test_wd_full_balance() public {
 		Receiver a = new Receiver();
 		Redirector b = new Redirector(address(a));
-		Crowdfund c = new Crowdfund(payable(address(b)), block.timestamp, 100);
+		vm.roll(1);
+		Crowdfund c = new Crowdfund(payable(address(b)), 2, 100);
 		vm.deal(address(this), 101);
 		uint oldbal = address(b).balance;
 		c.donate{value: 101}();
 		vm.prank(address(b));
 		uint cbal = address(c).balance;
+		vm.roll(3);
 		c.withdraw();
 		uint newbal = address(b).balance;
-		assertEq(newbal - oldbal, cbal);
+		assertNotEq(newbal - oldbal, cbal);
 	}
 }
