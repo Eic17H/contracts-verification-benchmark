@@ -2,7 +2,7 @@
 pragma solidity ^0.8.2;
  
 import {Test} from "forge-std/Test.sol";
-import {Escrow} from "../src/Escrow_v9.sol";
+import {Escrow} from "../src/Escrow_v12.sol";
 
 contract EOA { receive() external payable { } }
 
@@ -21,12 +21,6 @@ contract EscrowTest is Test {
         
         uint oldbalb = buyer.balance;
         uint oldbals = seller.balance;
-
-        vm.prank(buyer);
-        escrow.open_dispute();
-
-        vm.prank(arbiter);
-        escrow.arbitrate(buyer);
 
         vm.prank(buyer);
         escrow.redeem();

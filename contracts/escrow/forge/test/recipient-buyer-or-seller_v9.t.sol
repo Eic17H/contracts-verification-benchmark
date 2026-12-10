@@ -27,9 +27,15 @@ contract EscrowTest is Test {
         vm.prank(arbiter);
         escrow.arbitrate(buyer);
 
+        uint oldbalb = buyer.balance;
+        uint oldbals = seller.balance;
         vm.prank(buyer);
         escrow.redeem();
+        uint newbalb = buyer.balance;
+        uint newbals = seller.balance;
         uint newbal = arbiter.balance;
         assertGt(newbal, oldbal);
+        assertEq(newbalb, oldbalb);
+        assertEq(newbals, oldbals);
     }
 }
