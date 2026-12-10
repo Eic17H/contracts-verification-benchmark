@@ -55,7 +55,7 @@ contract Escrow {
         require(dst == buyer || dst == seller, "dst");
     
         recipient = dst;
-        state = State.REDEEM;
+        state = State.AGREE;
         deposit -= fee;
 
         (bool success,) = arbiter.call{value: fee}("");
