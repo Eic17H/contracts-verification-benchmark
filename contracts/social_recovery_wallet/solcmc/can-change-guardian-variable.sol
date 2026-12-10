@@ -8,8 +8,8 @@ bool wasAssigned;
 /// @custom:invariant
 function invariant(address a) public {
     if(!wasAssigned) {
-        wasGuardian = isGuardian(a);
+        wasGuardian = guardianHashList[keccak256(abi.encodePacked(a))];
         wasAssigned = true;
     }
-    assert(wasGuardian == isGuardian(a));
+    assert(wasGuardian == guardianHashList[keccak256(abi.encodePacked(a))]);
 }

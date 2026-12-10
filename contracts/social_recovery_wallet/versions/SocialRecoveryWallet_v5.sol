@@ -25,11 +25,8 @@ contract SocialRecoveryWallet is ReentrancyGuard {
     mapping (bytes32 => bool)    guardianProposedRemoval;
 
     // Address management
-    function hashing        (address addr) internal pure returns (bytes32) { return keccak256(abi.encodePacked(addr)); }
-    function isGuardian     (address addr) internal view returns (bool)    { return isGuardian(hashing(addr)); }
-    function isGuardian     (bytes32 addr) internal view returns (bool)    { return guardianHashList[addr]; }
-    function addGuardian    (bytes32 addr) internal                        { guardianHashList[addr] = true; }
-    function removeGuardian (bytes32 addr) internal                        { guardianHashList[addr] = false; }
+    function addGuardian    (bytes32 addr) internal { guardianHashList[addr] = true; }
+    function removeGuardian (bytes32 addr) internal { guardianHashList[addr] = false; }
 
     // Modifiers
     modifier requireRecovery     (bool state)               { require(false); _; }

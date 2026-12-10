@@ -18,7 +18,7 @@ if(state_ == State_.CANCELED && hash == addr_) {
 } else {
     state_ = State_.START;
 }
-addr_ = hashing(address(0));
+addr_ = keccak256(abi.encodePacked(address(0)));
 
 /// @custom:postghost function executeExternalTx
 state_ = State_.START;

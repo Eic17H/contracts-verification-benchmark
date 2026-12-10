@@ -11,13 +11,13 @@ bool addrAssigned;
 /// @custom:preghost function executeGuardianRemoval
 bool wasAssigned;
 if(lastCallWasCancelRemoval && addrAssigned){
-    wasGuardian = isGuardian(addr);
+    wasGuardian = guardianHashList[keccak256(abi.encodePacked(addr))];
     wasAssigned = true;
 }
 
 /// @custom:postghost function executeGuardianRemoval
 if(lastCallWasCancelRemoval && wasAssigned) {
-    stillGuardian = isGuardian(addr);
+    stillGuardian = guardianHashList[keccak256(abi.encodePacked(addr))];
     canAssert = true;
 }
 lastCallWasCancelRemoval = false;
