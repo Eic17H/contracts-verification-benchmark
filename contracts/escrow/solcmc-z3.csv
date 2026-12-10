@@ -82,7 +82,7 @@ no-send-in-agree,v13,UNK
 no-send-in-agree,v14,N!
 no-send-in-agree,v15,P!
 no-send-in-agree,v2,UNK
-no-send-in-agree,v3,UNK
+no-send-in-agree,v3,N!
 no-send-in-agree,v4,P!
 no-send-in-agree,v5,P!
 no-send-in-agree,v6,P!
@@ -116,6 +116,6 @@ redeem-send,v3,UNK
 redeem-send,v4,UNK
 redeem-send,v5,UNK
 redeem-send,v6,UNK
-redeem-send,v7,UNK
+redeem-send,v7,N!
 redeem-send,v8,UNK
 redeem-send,v9,UNK
