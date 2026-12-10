@@ -55,7 +55,7 @@ contract Escrow {
         require(dst == buyer || dst == seller, "dst");
     
         recipient = dst;
-        state = State.REDEEM;
+        state = State.AGREE;
         deposit -= fee;
 
         (bool success,) = arbiter.call{value: fee}("");
@@ -64,7 +64,7 @@ contract Escrow {
 
     function redeem() instate(State.AGREE) public {
         // Require added to verify recipient-buyer-or-seller
-        require(recipient == buyer || recipient == seller);
+        require(recipient == buyer || recipient == seller, "recipient");
         // Require added to verify auth-in-agree
         require(msg.sender == buyer || msg.sender == seller, "sender");
         
