@@ -11,18 +11,18 @@ contract SocialRecoveryWallet is ReentrancyGuard {
     mapping(bytes32 => bool) guardianHashList; // current guardians
 
     // Contract parameters
-    uint immutable guardianThreshold;
+    uint immutable public guardianThreshold;
 
     // Owner recovery state
-    mapping (uint    => uint)    supportingGuardianCount; // the key is the round
-    mapping (uint    => address) proposedOwner;           // the key is the round
-    mapping (address => uint)    supportingGuardians;     // the key is the guardian, the value is the latest round
-    bool                         inRecovery;
-    uint                         round; // current recovery round
+    mapping (uint    => uint)    public supportingGuardianCount; // the key is the round
+    mapping (uint    => address) public proposedOwner;           // the key is the round
+    mapping (address => uint)    public supportingGuardians;     // the key is the guardian, the value is the latest round
+    bool                         public inRecovery;
+    uint                         public round; // current recovery round
 
     // Guardian removal state
-    mapping (bytes32 => uint256) guardianRemovalTimestamp;
-    mapping (bytes32 => bool)    guardianProposedRemoval;
+    mapping (bytes32 => uint256) public guardianRemovalTimestamp;
+    mapping (bytes32 => bool)    public guardianProposedRemoval;
 
     // Address management
     function addGuardian    (bytes32 addr) internal { guardianHashList[addr] = true; }
