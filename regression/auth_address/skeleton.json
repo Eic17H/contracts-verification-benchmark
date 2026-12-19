@@ -1,0 +1,8 @@
+{
+    "name": "Auth Variable",
+    "specification": "file:specs.md",
+    "properties": {
+        "auth": "`auth` returns `true` for the address set in `set`, false otherwise.",
+        "auth-variable": "`auth` returns `true` for the address stored in `a`, false otherwise."
+    }
+}
