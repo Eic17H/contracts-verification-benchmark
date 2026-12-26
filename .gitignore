@@ -18,6 +18,9 @@
 **/forge/src/
 foundry.toml
 
+**/emv-**-certora-*/
+**/certora/logs/
+
 # Halmos artifacts
 **/halmos/out/
 **/halmos/cache/
