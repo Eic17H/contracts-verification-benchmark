@@ -206,6 +206,12 @@ def run(contract_path, spec_path):
         return ERROR, log.stdout
 
     # Save result
+    '''
+        TODO: using is_verified_once was necessary for specs that have multiple `method` variables,
+        but it made it incorrectly parse results of specs with multiple rules where one has an assert and one has a satisfy.
+        A simple solution is to use the old behavior if the file only has one rule, but it would still incorrectly parse some specs.
+        The real solution is more complex.
+    '''
     if False: # if has_satisfy:
         is_positive = is_verified_once  # existential → disjunctive over instantiations
     else:
