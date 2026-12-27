@@ -1,6 +1,7 @@
 /// @custom:negate
 
-// TODO: avoid two consecutive calls to initiateRecovery, as they cause false positives (at least as long as I use assert+negate)
+// TODO: I have to use @custom:negate for now because the parser doesn't work well with satisfy, multiple method variables and multiple rules in the same file
+// but that means the two auxiliary rules don't work as intended
 
 rule can_change_guardian {
     storage initial = lastStorage;
@@ -36,6 +37,7 @@ rule can_change_guardian {
 
     // ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method that will change the guardian status
         method f_change;
+        require f_probe12.selector == sig:initiateRecovery(address).selector => f_change.selector != sig:initiateRecovery(address).selector;
         env e_change;
         calldataarg args_change;
         f_change(e_change, args_change);
@@ -61,6 +63,7 @@ rule can_change_guardian {
                     e_probe3.block.gaslimit    == e_probe4.block.gaslimit    ;
             // call the same method with the same arguments with both senders
             method f_probe34;
+            require f_change.selector == sig:initiateRecovery(address).selector => f_probe34.selector != sig:initiateRecovery(address).selector;
             require f_probe34.selector == sig:initiateRecovery(address).selector ||
                     f_probe34.selector == sig:supportRecovery(address).selector  ||
                     f_probe34.selector == sig:executeRecovery().selector         ;
@@ -76,3 +79,40 @@ rule can_change_guardian {
             // the only difference is the sender, and one call reverted while the other one didn't, so one is a guardian and the other one isn't
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 }
+
+/*
+rule exists_initiate {
+    env e;
+    address a;
+    initiateRecovery@withrevert(e, a);
+    satisfy !lastReverted:
+}
+rule exists_not_initiate {
+    env e;
+    address a;
+    initiateRecovery@withrevert(e, a);
+    satisfy lastReverted:
+}
+rule exists_support {
+    env e;
+    address a;
+    supportRecovery@withrevert(e, a);
+    satisfy !lastReverted:
+}
+rule exists_not_support {
+    env e;
+    address a;
+    supportRecovery@withrevert(e, a);
+    satisfy lastReverted:
+}
+rule exists_execute {
+    env e;
+    executeRecovery@withrevert(e);
+    satisfy !lastReverted:
+}
+rule exists_not_execute {
+    env e;
+    executeRecovery@withrevert(e);
+    satisfy lastReverted:
+}
+*/

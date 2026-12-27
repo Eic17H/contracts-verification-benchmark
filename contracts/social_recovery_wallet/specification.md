@@ -1,18 +1,9 @@
-This wallet can be used by the owner to make transactions by calling the
-`executeExternalTx()` function, by providing the desired recipient
-contract/externally owned account (EOA), an ether value, and arbitrary data.
+This wallet can be used by the owner to make transactions by calling the `executeExternalTx()` function, by providing the desired recipient contract/externally owned account (EOA), an ether value, and arbitrary data.
 
-In case of lost private key, a recovery process can be initiated by a guardian.
-The guardian first calls `initiateRecovery()` with the address of the new
-owner, followed by a threshold number of guardians calling `supportRecovery()`
-with the new owner's address. Finally, any guardian can call
-`executeRecovery()` to change the wallet's owner.
+Two types of addresses interact with this contract: the owner and the guardians. The owner is the address that's allowed to execute external transactions and to manage the list of guardians without the methods reverting; the owner's address is stored in the variable `owner`; at construction. The guardians are the addresses that are allowed to elect a new owner without the related methods reverting; the contract keeps track of the list of guardians with the map `guardianHashList`, which maps the hash of an address to a bool representing its guardian status.
 
-Additionally, owners have the ability to manage guardians by removing
-compromised or malicious guardians. The owner initiates the removal process by
-calling `initiateGuardianRemoval()` with the hash of the guardian's address,
-which queues the guardian for removal after a 3-day delay. The owner then calls
-`executeGuardianRemoval()` after the delay, providing the hash of a new
-guardian's address to finalize the removal and add the new guardian.
-Alternatively, the owner can call `cancelGuardianRemoval()` to restore the
-guardian state.
+The owner of the contract can be changed through the recovery process. First, a guardian calls `initiateRecovery()` with the address of the proposed new owner, which puts the contract in the recovery state and begins a new recovery round. Then, an amount of guardians at least equal to the threshold calls `supportRecovery()` with the same address. Once enough guardians have supported the recovery, any guardian can call `executeRecovery()` to change the owner to the proposed owner. The supporting guardian threshold is specified by a parameter of the constructor, is stored in the variable `guardianThreshold` and is immutable. Any guardian can call `cancelRecovery()` to end the current recovery round. The proposed owner and each guardian's support don't carry over from one recovery round to the next.
+
+Additionally, owners have the ability to manage guardians by removing compromised or malicious guardians. The owner initiates the removal process by calling `initiateGuardianRemoval()` with the hash of the guardian's address, which queues the guardian for removal after a 3-day delay. The owner then calls `executeGuardianRemoval()` after the delay, providing the hash of the old guardian and the hash of a new guardian's address to finalize the removal and add the new guardian. Alternatively, the owner can call `cancelGuardianRemoval()` with the hash of the old guardian's address to restore the guardian state.
+
+At construction, a list of unique guardian address hashes and a supporting guardian threshold are specified, and the caller of the constructor becomes the owner.

@@ -29,7 +29,7 @@ if(!owner_address_set) {
     violated = msg.sender != owner_address;
 }
 
-/// @custom:postghost executeRecovery
+/// @custom:postghost function executeRecovery
 owner_address_set = false;
 
 /// @custom:invariant
