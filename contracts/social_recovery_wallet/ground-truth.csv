@@ -71,7 +71,7 @@ recov-can-cancel,v4,1,
 recov-can-cancel-variable,v4,1,
 recov-can-happen,v4,0,"No code."
 recov-can-happen-variable,v4,0,"No code."
-recov-can-cancel-revert,v4,0,"The code that triggers the revert across calls is removed."
+recov-can-cancel-revert,v4,1,"Cannot enter recovery state, there is no non-reverting call to cancelRecovery."
 recov-requires-guardian-variable,v4,1,
 recov-threshold,v4,1,
 recov-threshold-variable,v4,1,
@@ -79,7 +79,7 @@ removal-can-cancel,v4,1,
 removal-can-cancel-variable,v4,1,
 removal-can-happen,v4,0,"No code."
 removal-can-happen-variable,v4,0,"No code."
-removal-can-cancel-revert,v4,0,"The code that triggers the revert across calls is removed."
+removal-can-cancel-revert,v4,1,"Removal can never be started, there is no non-reverting call to cancelGuardianRemoval."
 removal-requires-owner,v4,1,
 removal-requires-owner-variable,v4,1,
 only-one-owner,v4,1,"No address behaves as the owner."
@@ -126,9 +126,9 @@ removal-requires-owner,v6,1,
 removal-requires-owner-variable,v6,1,
 only-one-owner,v6,1,
 
-can-change-guardian,v7,0,"All addresses always behave as the owner."
+can-change-guardian,v7,1,
 can-change-guardian-variable,v7,1,
-can-change-owner,v7,1,
+can-change-owner,v7,0,"All addresses always behave as the owner."
 can-change-owner-variable,v7,1,
 recov-can-cancel,v7,1,
 recov-can-cancel-variable,v7,1,
@@ -282,7 +282,7 @@ recov-can-cancel-variable,v14,1,
 recov-can-happen,v14,1,
 recov-can-happen-variable,v14,1,
 recov-can-cancel-revert,v14,1,
-recov-requires-guardian-variable,v14,0,"The guardian is a non-owner that behaves as an owner."
+recov-requires-guardian-variable,v14,0,"The owner is a non-guardian that behaves as a guardian."
 recov-threshold,v14,1,
 recov-threshold-variable,v14,1,
 removal-can-cancel,v14,1,
@@ -378,23 +378,23 @@ removal-requires-owner,v18,1,
 removal-requires-owner-variable,v18,1,
 only-one-owner,v18,1,
 
-can-change-guardian,v19,1,
+can-change-guardian,v19,0,"No revert, so everyone is a guardian."
 can-change-guardian-variable,v19,1,
-can-change-owner,v19,0,
-can-change-owner-variable,v19,0,
-recov-can-cancel,v19,1,
-recov-can-cancel-variable,v19,1,
-recov-can-happen,v19,1,
-recov-can-happen-variable,v19,1,
-recov-can-cancel-revert,v19,1,
+can-change-owner,v19,0,"No recovery."
+can-change-owner-variable,v19,0,"No recovery."
+recov-can-cancel,v19,1,"Nothing happens."
+recov-can-cancel-variable,v19,1,"Nothing happens."
+recov-can-happen,v19,0,"No recovery."
+recov-can-happen-variable,v19,0,"No recovery."
+recov-can-cancel-revert,v19,0,"No revert."
 recov-requires-guardian-variable,v19,1,
 recov-threshold,v19,1,
 recov-threshold-variable,v19,1,
 removal-can-cancel,v19,1,
 removal-can-cancel-variable,v19,1,
-removal-can-happen,v19,0,
-removal-can-happen-variable,v19,0,
-removal-can-cancel-revert,v19,0,
+removal-can-happen,v19,1,
+removal-can-happen-variable,v19,1,
+removal-can-cancel-revert,v19,1,
 removal-requires-owner,v19,1,
 removal-requires-owner-variable,v19,1,
 only-one-owner,v19,1,
@@ -504,9 +504,9 @@ removal-requires-owner,v24,1,
 removal-requires-owner-variable,v24,1,
 only-one-owner,v24,1,
 
-can-change-guardian,v25,1,
+can-change-guardian,v25,0,"No revert, so everyone is a guardian."
 can-change-guardian-variable,v25,1,
-can-change-owner,v25,1,
+can-change-owner,v25,0,"No revert, so everyone is an owner."
 can-change-owner-variable,v25,1,
 recov-can-cancel,v25,0,"No revert."
 recov-can-cancel-variable,v25,0,"No revert."
@@ -546,7 +546,7 @@ removal-requires-owner,v26,1,
 removal-requires-owner-variable,v26,1,
 only-one-owner,v26,1,
 
-can-change-guardian,v27,1,
+can-change-guardian,v27,0,"All addresses become guardians."
 can-change-guardian-variable,v27,1,
 can-change-owner,v27,1,
 can-change-owner-variable,v27,1,
@@ -566,4 +566,3 @@ removal-can-cancel-revert,v27,1,
 removal-requires-owner,v27,1,
 removal-requires-owner-variable,v27,1,
 only-one-owner,v27,1,
-

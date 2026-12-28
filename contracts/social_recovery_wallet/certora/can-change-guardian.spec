@@ -3,44 +3,41 @@
 // TODO: I have to use @custom:negate for now because the parser doesn't work well with satisfy, multiple method variables and multiple rules in the same file
 // but that means the two auxiliary rules don't work as intended
 
+function envsEqualExceptSender(env e1, env e2) returns bool {
+    return e1.msg.sender        != e2.msg.sender        &&
+           e1.msg.value         == e2.msg.value         &&
+           e1.block.number      == e2.block.number      &&
+           e1.block.timestamp   == e2.block.timestamp   &&
+           e1.block.basefee     == e2.block.basefee     &&
+           e1.block.coinbase    == e2.block.coinbase    &&
+           e1.block.difficulty  == e2.block.difficulty  &&
+           e1.block.gaslimit    == e2.block.gaslimit    ;
+}
+
 rule can_change_guardian {
     storage initial = lastStorage;
 
     // ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ finding a guardian address
         // make two environments whose only difference is the sender
-        env e_probe1;
-        env e_probe2;
-        require e_probe1.msg.sender        != e_probe2.msg.sender        &&
-                e_probe1.msg.value         == e_probe2.msg.value         &&
-                e_probe1.block.number      == e_probe2.block.number      &&
-                e_probe1.block.timestamp   == e_probe2.block.timestamp   &&
-                e_probe1.block.basefee     == e_probe2.block.basefee     &&
-                e_probe1.block.coinbase    == e_probe2.block.coinbase    &&
-                e_probe1.block.difficulty  == e_probe2.block.difficulty  &&
-                e_probe1.block.gaslimit    == e_probe2.block.gaslimit    ;
+            env e_probe1;
+            env e_probe2;
+            require envsEqualExceptSender(e_probe1, e_probe2);
         // call the same method with the same arguments with both senders
-        method f_probe12;
-        require f_probe12.selector == sig:initiateRecovery(address).selector ||
-                f_probe12.selector == sig:supportRecovery(address).selector  ||
-                f_probe12.selector == sig:executeRecovery().selector         ;
-        calldataarg args_probe12;
-        f_probe12@withrevert(e_probe1, args_probe12);
-        bool rev1 = lastReverted;
-        f_probe12@withrevert(e_probe2, args_probe12);
-        bool rev2 = lastReverted;
-        require !rev1;
-        require rev2;
+            address a;
+            initiateRecovery@withrevert(e_probe1, a) at initial; bool rev1 = lastReverted; require !rev1;
+            initiateRecovery@withrevert(e_probe2, a) at initial; bool rev2 = lastReverted; require rev2;
         // the only difference is the sender, and one call reverted while the other one didn't, so one is a guardian and the other one isn't
-        address guardian = e_probe1.msg.sender;
-        address nonGuardian = e_probe2.msg.sender;
+            address guardian1 = e_probe1.msg.sender;
+            address nonGuardian2 = e_probe2.msg.sender;
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 
     // ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method that will change the guardian status
-        method f_change;
-        require f_probe12.selector == sig:initiateRecovery(address).selector => f_change.selector != sig:initiateRecovery(address).selector;
         env e_change;
-        calldataarg args_change;
-        f_change(e_change, args_change);
+        bytes32 x;
+        bytes32 y;
+        // can't use guardian and nonGuardian directly because it would require hashing the addresses
+        executeGuardianRemoval(e_change, x, y) at initial;
+        storage removed = lastStorage;
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 
     // ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ check guardian status
@@ -49,33 +46,23 @@ rule can_change_guardian {
             bool start = !stop;
         // do the same thing as before, but with the old addresses instead of any address
             // make two environments whose only difference is the sender
-            env e_probe3;
-            env e_probe4;
-            require stop => e_probe3.msg.sender == guardian;
-            require start => e_probe4.msg.sender == nonGuardian;
-            require e_probe3.msg.sender        != e_probe4.msg.sender        &&
-                    e_probe3.msg.value         == e_probe4.msg.value         &&
-                    e_probe3.block.number      == e_probe4.block.number      &&
-                    e_probe3.block.timestamp   == e_probe4.block.timestamp   &&
-                    e_probe3.block.basefee     == e_probe4.block.basefee     &&
-                    e_probe3.block.coinbase    == e_probe4.block.coinbase    &&
-                    e_probe3.block.difficulty  == e_probe4.block.difficulty  &&
-                    e_probe3.block.gaslimit    == e_probe4.block.gaslimit    ;
+                env e_probe3;
+                env e_probe4;
+                require envsEqualExceptSender(e_probe3, e_probe4);
             // call the same method with the same arguments with both senders
-            method f_probe34;
-            require f_change.selector == sig:initiateRecovery(address).selector => f_probe34.selector != sig:initiateRecovery(address).selector;
-            require f_probe34.selector == sig:initiateRecovery(address).selector ||
-                    f_probe34.selector == sig:supportRecovery(address).selector  ||
-                    f_probe34.selector == sig:executeRecovery().selector         ;
-            calldataarg args_probe34;
-            f_probe34@withrevert(e_probe3, args_probe34);
-            bool rev3 = lastReverted;
-            f_probe34@withrevert(e_probe4, args_probe34);
-            bool rev4 = lastReverted;
-            require start => rev3;
-            require stop => !rev4;
-            assert !(stop => rev3);
-            assert !(start => !rev4);
+                initiateRecovery@withrevert(e_probe1, a) at removed; bool rev3 = lastReverted;
+                initiateRecovery@withrevert(e_probe2, a) at removed; bool rev4 = lastReverted;
+                
+                // satisfy that nonGuardian2 became a guardian
+                require start => e_probe4.msg.sender == nonGuardian2;
+                require start => !rev3; // require that a non-reverting call exists
+                assert  start => rev4; // negated because of @custom:negate
+                
+                // satisfy that guardian1 became a non-guardian
+                require stop => e_probe3.msg.sender == guardian1;
+                require stop => rev4; // require that a reverting call exists
+                assert  stop => !rev3; // negated because of @custom:negate
+
             // the only difference is the sender, and one call reverted while the other one didn't, so one is a guardian and the other one isn't
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 }
