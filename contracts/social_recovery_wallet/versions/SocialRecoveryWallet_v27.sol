@@ -3,7 +3,7 @@ pragma solidity ^0.8.11;
 
 import "./lib/ReentrancyGuard.sol";
 
-/// @custom:version conformant to specification.
+/// @custom:version when the contract checks whether an address is a guardian, that address becomes a guardian.
 
 contract SocialRecoveryWallet is ReentrancyGuard {
 
