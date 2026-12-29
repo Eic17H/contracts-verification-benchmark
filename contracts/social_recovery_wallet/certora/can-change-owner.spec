@@ -1,5 +1,7 @@
 /// @custom:negate
 
+// TODO: properly define owner (should the probe method be executeExternalTx?)
+
 function envsEqualExceptSender(env e1, env e2) returns bool {
     return e1.msg.sender        != e2.msg.sender        &&
            e1.msg.value         == e2.msg.value         &&
@@ -39,61 +41,18 @@ rule can_change_owner {
             bool stop;
             bool start = !stop;
         // do the same thing as before, but with the old addresses instead of any address
-            // make two environments whose only difference is the sender
-                env e_probe3;
-                env e_probe4;
-                require envsEqualExceptSender(e_probe3, e_probe4);
             // call the same method with the same arguments with both senders
                 initiateGuardianRemoval@withrevert(e_probe1, h) at recoverd; bool rev3 = lastReverted;
                 initiateGuardianRemoval@withrevert(e_probe2, h) at recoverd; bool rev4 = lastReverted;
                 
                 // satisfy that nonOwner2 became an owner
-                require start => e_probe4.msg.sender == nonOwner2;
                 require start => !rev3; // require that a non-reverting call exists
                 assert  start => rev4; // negated because of @custom:negate
                 
                 // satisfy that owner1 became a non-owner
-                require stop => e_probe3.msg.sender == owner1;
                 require stop => rev4; // require that a reverting call exists
                 assert  stop => !rev3; // negated because of @custom:negate
 
             // the only difference is the sender, and one call reverted while the other one didn't, so one is a guardian and the other one isn't
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 }
-
-/*
-rule exists_initiate {
-    env e;
-    address a;
-    initiateRecovery@withrevert(e, a);
-    satisfy !lastReverted:
-}
-rule exists_not_initiate {
-    env e;
-    address a;
-    initiateRecovery@withrevert(e, a);
-    satisfy lastReverted:
-}
-rule exists_support {
-    env e;
-    address a;
-    supportRecovery@withrevert(e, a);
-    satisfy !lastReverted:
-}
-rule exists_not_support {
-    env e;
-    address a;
-    supportRecovery@withrevert(e, a);
-    satisfy lastReverted:
-}
-rule exists_execute {
-    env e;
-    executeRecovery@withrevert(e);
-    satisfy !lastReverted:
-}
-rule exists_not_execute {
-    env e;
-    executeRecovery@withrevert(e);
-    satisfy lastReverted:
-}
-*/

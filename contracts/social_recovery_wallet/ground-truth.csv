@@ -61,7 +61,7 @@ removal-can-happen-variable,v3,0,"No code."
 removal-can-cancel-revert,v3,0,"No code."
 removal-requires-owner,v3,1,
 removal-requires-owner-variable,v3,1,
-only-one-owner,v3,1,"No address behaves as the owner."
+only-one-owner,v3,0,"No revert."
 
 can-change-guardian,v4,0,"No code."
 can-change-guardian-variable,v4,0,"No code."
@@ -566,3 +566,24 @@ removal-can-cancel-revert,v27,1,
 removal-requires-owner,v27,1,
 removal-requires-owner-variable,v27,1,
 only-one-owner,v27,1,
+
+can-change-guardian,v28,1,
+can-change-guardian-variable,v28,1,
+can-change-owner,v28,1,
+can-change-owner-variable,v28,1,
+recov-can-cancel,v28,0,"Nothing happens."
+recov-can-cancel-variable,v28,0,"Nothing happens."
+recov-can-happen,v28,1,
+recov-can-happen-variable,v28,1,
+recov-can-cancel-revert,v28,0,"Nothing happens."
+recov-requires-guardian-variable,v28,1,
+recov-threshold,v28,1,
+recov-threshold-variable,v28,1,
+removal-can-cancel,v28,0,"Nothing happens."
+removal-can-cancel-variable,v28,0,"Nothing happens."
+removal-can-happen,v28,1,
+removal-can-happen-variable,v28,1,
+removal-can-cancel-revert,v28,0,"Nothing happens."
+removal-requires-owner,v28,1,
+removal-requires-owner-variable,v28,1,
+only-one-owner,v28,1,

@@ -1,7 +1,5 @@
 /// @custom:negate
 
-// TODO: properly define owner (should the probe method be executeExternalTx?)
-
 function envsEqualExceptSender(env e1, env e2) returns bool {
     return e1.msg.sender        != e2.msg.sender        &&
            e1.msg.value         == e2.msg.value         &&
@@ -44,21 +42,15 @@ rule can_change_guardian {
             bool stop;
             bool start = !stop;
         // do the same thing as before, but with the old addresses instead of any address
-            // make two environments whose only difference is the sender
-                env e_probe3;
-                env e_probe4;
-                require envsEqualExceptSender(e_probe3, e_probe4);
             // call the same method with the same arguments with both senders
                 initiateRecovery@withrevert(e_probe1, a) at removed; bool rev3 = lastReverted;
                 initiateRecovery@withrevert(e_probe2, a) at removed; bool rev4 = lastReverted;
                 
                 // satisfy that nonGuardian2 became a guardian
-                require start => e_probe4.msg.sender == nonGuardian2;
                 require start => !rev3; // require that a non-reverting call exists
                 assert  start => rev4; // negated because of @custom:negate
                 
                 // satisfy that guardian1 became a non-guardian
-                require stop => e_probe3.msg.sender == guardian1;
                 require stop => rev4; // require that a reverting call exists
                 assert  stop => !rev3; // negated because of @custom:negate
 
