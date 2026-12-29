@@ -1,7 +1,3 @@
-// It's possible for the sender allowed by owner-only methods to change
-
-/// @custom:negate
-
 /// @custom:ghost
 address oldOwner;
 bool assertion;

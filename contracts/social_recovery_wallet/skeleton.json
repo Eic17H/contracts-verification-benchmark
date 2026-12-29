@@ -3,10 +3,10 @@
     "credits": "file:credits.md",
     "specification": "file:specification.md",
     "properties": {
-        "can-change-guardian": "It's possible for addresses to start and stop behaving as guardians.",
-        "can-change-guardian-variable": "`guardianHashList` can change.",
-        "can-change-owner": "It's possible for addresses to start and stop behaving as owners.",
-        "can-change-owner-variable": "`owner` can change.",
+        "cant-change-guardian": "It's impossible for addresses to start and stop behaving as guardians.",
+        "cant-change-guardian-variable": "`guardianHashList` cannot change.",
+        "cant-change-owner": "It's impossible for addresses to start and stop behaving as owners.",
+        "cant-change-owner-variable": "`owner` cannot change.",
         "only-one-owner": "Only one address can behave as the owner at one time.",
         "recov-can-cancel": "If a non-reverting call to `cancelRecovery()` is followed by `executeRecovery()` with no in-between calls, the same address behaves as the owner before and after the transaction.",
         "recov-can-cancel-revert": "If a non-reverting call to `cancelRecovery()` is followed by `executeRecovery()` with no in-between calls, the latter reverts.",
@@ -19,8 +19,8 @@
         "removal-can-cancel": "If a non-reverting call to `cancelGuardianRemoval()` is followed by `executeGuardianRemoval()` with no in-between calls, the set of addresses that behave as guardians doesn't change.",
         "removal-can-cancel-revert": "If a non-reverting call to `cancelGuardianRemoval()` is followed by `executeGuardianRemoval()` with no in-between calls, the latter reverts.",
         "removal-can-cancel-variable": "If a non-reverting call to `cancelGuardianRemoval()` is followed by `executeGuardianRemoval()` with no in-between calls, `guardianHashList` doesn't change.",
-        "removal-can-happen": "The owner has a way to change the list of addresses that behave as guardians by calling `executeGuardianRemoval`.",
-        "removal-can-happen-variable": "The owner has a way to change `guardianHashList` by calling `executeGuardianRemoval`.",
+        "removal-cant-happen": "The owner cannot change the list of addresses that behave as guardians by calling `executeGuardianRemoval`.",
+        "removal-cant-happen-variable": "The owner cannot change `guardianHashList` by calling `executeGuardianRemoval`.",
         "removal-requires-owner": "If the list of addresses that behave as guardians changes after a transaction, the caller is `owner`.",
         "removal-requires-owner-variable": "If `guardianHashList` changes after a transaction, the caller is `owner`."
     }
