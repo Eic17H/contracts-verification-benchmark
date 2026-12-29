@@ -1,8 +1,9 @@
-// If `supportRecovery()` was called successfully
-// at least the number of times specified by the `threshold` parameter of the constructor
-// and `cancelRecovery()` wasn't called,
-// then the address that behaves as the owner
-// must be different before and after the call to `executeRecovery()`.
+// If enough addresses that behave as guardians (as specified by the threshold)
+// agree on the same new owner,
+// they have a way to make that address behave as the owner by
+// calling `executeRecovery`.
+
+// TODO: how to know threshold?
 
 // Iterations capped at 64 to avoid stack overflow
 /// @custom:run certoraRun versions/SocialRecoveryWallet_v1.sol:SocialRecoveryWallet --verify SocialRecoveryWallet:certora/recov-can-happen.spec --loop_iter 64 --optimistic_loop

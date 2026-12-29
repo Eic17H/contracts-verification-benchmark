@@ -1,7 +1,6 @@
 /// @custom:negate
 
-// TODO: I have to use @custom:negate for now because the parser doesn't work well with satisfy, multiple method variables and multiple rules in the same file
-// but that means the two auxiliary rules don't work as intended
+// TODO: properly define owner (should the probe method be executeExternalTx?)
 
 function envsEqualExceptSender(env e1, env e2) returns bool {
     return e1.msg.sender        != e2.msg.sender        &&
@@ -35,7 +34,7 @@ rule can_change_guardian {
         env e_change;
         bytes32 x;
         bytes32 y;
-        // can't use guardian and nonGuardian directly because it would require hashing the addresses
+        // can't use guardian1 and nonGuardian2 directly because it would require hashing the addresses
         executeGuardianRemoval(e_change, x, y) at initial;
         storage removed = lastStorage;
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
@@ -66,40 +65,3 @@ rule can_change_guardian {
             // the only difference is the sender, and one call reverted while the other one didn't, so one is a guardian and the other one isn't
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 }
-
-/*
-rule exists_initiate {
-    env e;
-    address a;
-    initiateRecovery@withrevert(e, a);
-    satisfy !lastReverted:
-}
-rule exists_not_initiate {
-    env e;
-    address a;
-    initiateRecovery@withrevert(e, a);
-    satisfy lastReverted:
-}
-rule exists_support {
-    env e;
-    address a;
-    supportRecovery@withrevert(e, a);
-    satisfy !lastReverted:
-}
-rule exists_not_support {
-    env e;
-    address a;
-    supportRecovery@withrevert(e, a);
-    satisfy lastReverted:
-}
-rule exists_execute {
-    env e;
-    executeRecovery@withrevert(e);
-    satisfy !lastReverted:
-}
-rule exists_not_execute {
-    env e;
-    executeRecovery@withrevert(e);
-    satisfy lastReverted:
-}
-*/
